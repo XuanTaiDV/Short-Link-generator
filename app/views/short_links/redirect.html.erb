@@ -1,0 +1,36 @@
+<!-- app/views/home/index.html.erb -->
+
+<div class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center px-4">
+  <div class="w-full max-w-4xl bg-white/90 backdrop-blur shadow-2xl rounded-3xl p-10">
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold text-gray-800 tracking-tight">
+        🔗 Shortlink Generator
+      </h1>
+      <p class="text-gray-500 mt-2">Encode and decode your URLs instantly</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Encode Card -->
+      <div class="bg-white rounded-2xl shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-lg font-semibold text-gray-700 mb-4">Encode URL</h2>
+        <turbo-frame id="encode_result">
+          <%= render "short_links/encode_form" %>
+          </turbo-frame>
+      </div>
+
+      <!-- Decode Card -->
+      <div class="bg-white rounded-2xl shadow-md p-6 hover:shadow-lg transition">
+        <h2 class="text-lg font-semibold text-gray-700 mb-4">Decode URL</h2>
+        <turbo-frame id="decode_result">
+          <%= render "short_links/decode_form" %>
+        </turbo-frame>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<%= form_with url: decode_path, method: :get,
+  local: false, data: { turbo_stream: "true" }, class: "space-y-4" do |f| %>
+  <div>
+    <%= f.label :short_code, "Short Code", class: "text-sm text-gray-500" %>
+    <%= f.text_field :short_code,
+      class: "mt-1 w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500",
+      placeholder: "abc123" %>
+    <div id="decode_content"></div>
+  </div>
+
+  <%= f.submit "Decode Link",
+    class: "w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-2 rounded-lg font-medium hover:from-green-600 hover:to-green-700 transition shadow" %>
+<% end %>
