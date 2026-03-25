@@ -25,14 +25,16 @@ class ShortLinksController < ApplicationController
     respond_to do |format|
       if @short_link.save
         format.turbo_stream { render :create }
+        format.json { render json: { short_link_url: request.base_url + "/#{@short_link.short_code}" }, status: :created }
       else
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(
             "encode_content",
             partial: "short_links/error",
-            locals: { errors: [@short_link.errors.full_messages.join(", ")] }
+            locals: { id: "encode_content", errors: @short_link.errors.full_messages }
           )
         end
+        format.json { render json: { status: "error", message: @short_link.errors.full_messages.join(", ") }, status: :unprocessable_entity }
       end
     end
   end
@@ -42,14 +44,16 @@ class ShortLinksController < ApplicationController
     respond_to do |format|
       if @short_link
         format.turbo_stream { render :show }
+        format.json { render json: { short_code: @short_link.short_code, original_url: @short_link.original_url } }
       else
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(
             "decode_content",
             partial: "short_links/error",
-            locals: { errors: ["Short link not found"] }
+            locals: { id: "decode_content", errors: ["Short link not found"] }
           )
         end
+        format.json { render json: { status: "error", message: "Short link not found" }, status: :not_found }
       end
     end
   end

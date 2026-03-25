@@ -6,9 +6,9 @@
       name: "short_link[original_url]",
       class: "mt-1 w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500",
       placeholder: "https://example.com" %>
-    <div id="encode_content">
+    <turbo-frame id="encode_content">
       <!-- form here -->
-    </div>
+    </turbo-frame>
   </div>
 
   <%= f.submit "Generate Short Link",
